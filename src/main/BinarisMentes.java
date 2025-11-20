@@ -13,6 +13,7 @@ import java.util.logging.Logger;
 public class BinarisMentes {
 
     private Karakter karakter;
+    private final String fn="karakter_1.bin";
     
     public static void main(String[] args) {
         BinarisMentes prg = new BinarisMentes();
@@ -24,11 +25,14 @@ public class BinarisMentes {
 
     public void letrehozas() {
         karakter = new Karakter("Kübli", "harcos", 1);
+        System.out.println("id:"+karakter.setId());
         karakter.felvesz(new Targy("Fejsze"));
+        karakter.setId();
+        System.out.println("id:"+karakter.setId());
     }
     
     public void mentes() {
-        try (FileOutputStream fajlKi = new FileOutputStream("karakter.bin");
+        try (FileOutputStream fajlKi = new FileOutputStream(fn);
             ObjectOutputStream objKi = new ObjectOutputStream(fajlKi);) {
             objKi.writeObject(karakter);
             /* ha a try () részben AutoCloseable, itt: ObjectOutputStream,
@@ -49,9 +53,10 @@ public class BinarisMentes {
     }
 
     private void betoltes() {
-        try (FileInputStream fajlBe = new FileInputStream("karakter.bin");
+        try (FileInputStream fajlBe = new FileInputStream(fn);
             ObjectInputStream objBe = new ObjectInputStream(fajlBe);) {
             karakter = (Karakter) objBe.readObject();
+            karakter.setId();
             System.out.println("betöltés után: ");
             System.out.println(karakter);
         } catch (FileNotFoundException ex) {
